@@ -17,7 +17,7 @@ const Login = () => {
 
   return (
     <div className="container">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}> 
             <h1>Acesse o sistema</h1>
           <div className="input-field">
             <input type="email"
@@ -36,9 +36,9 @@ const Login = () => {
 
             <div className="recall-forget">
                 <label>
-                    <input type="checkbox" />
                     Lembre de mim
                 </label>
+                <input type="checkbox" />
                 <a href="#">Esqueceu da senha irmao?</a>
             </div>
           
