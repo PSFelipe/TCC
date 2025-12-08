@@ -1,6 +1,7 @@
 // import { Outlet } from 'react-router-dom'
 import "./App.css";
-
+import RouterApp from "./rotas/routes.JSX";
+import { BrowserRouter } from "react-router-dom";
 import Login from "./Pages/Login";
 
 function App() {
@@ -8,8 +9,9 @@ function App() {
 
   return (
    <div className='App'>
-    {/* <Outlet /> */}
-    <Login/>
+    <BrowserRouter>
+      <RouterApp/>
+    </BrowserRouter>
     </div>  
   )
 }
