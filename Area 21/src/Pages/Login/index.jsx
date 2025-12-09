@@ -2,17 +2,30 @@ import {FaUser, FaLock} from "react-icons/fa";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Login.css"   
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
  
 
 const Login = () => {
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setemail] = useState("");
+    const [senha, setsenha] = useState("");
+    const navigate =useNavigate();
 
-    const handleSubmit = (event) => {
+    async function handleSubmit(event) {
       event.preventDefault();
+      try {
+        const usuario = await axios.get(`http://localhost:3000/area21/${email}` )
+        console.log(usuario.data.senha)
+        if (senha === usuario.data.senha){
+          navigate("/home")
+        }
+      }
+      catch(e) {
+        console.log(e.message)
 
+      }
 
-      alert("Enviando os dados:" + username + " - " + password)
+      alert("Enviando os dados:" + email + " - " + senha)
     };
     
 
@@ -22,15 +35,15 @@ const Login = () => {
             <h1>Acesse o sistema</h1>
           <div className="input-field">
             <input type="email"
-             placeholder="E-mail" 
-            onChange={(e) => setUsername(e.target.value)} 
+             placeholder="email" 
+            onChange={(e) => setemail(e.target.value)} 
             />
             <FaUser className="icon" />
           </div>
           <div className="input-field">
-            <input type="password" 
-             placeholder="Senha" 
-            onChange={(e) => setPassword(e.target.value)} 
+            <input type="senha" 
+             placeholder="senha" 
+            onChange={(e) => setsenha(e.target.value)} 
             />
             <FaLock className="icon" />
           </div>

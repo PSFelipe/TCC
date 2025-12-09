@@ -1,0 +1,14 @@
+.fundo {
+    background-color: rgba(0, 0, 0, 0.15);
+    text-align: center;
+    border-radius: 20px;
+    border: 2px solid rgb(0, 0, 0);
+}
+
+.texto {
+    color: rgb(0, 0, 0);
+}
+
+.img {
+    width: 16%;
+}
